@@ -1,0 +1,278 @@
+      Counterexamples to Conjecture 25 and Remark 6 of
+               Garrappa–Gerhold–Popolizio–Simon
+                    Global modulus lower bounds in arXiv:2410.11852v4
+
+                         Haobo Ma                                   Wenlin Zhang
+                ChronoAI Pte Ltd, Singapore                  National University of Singapore
+                                                              ChronoAI Pte Ltd, Singapore
+
+                                               2 November 2026
+
+
+                                                     Abstract
+          Conjecture 25 and the question in Remark 6 of Garrappa, Gerhold, Popolizio and
+      Simon, arXiv:2410.11852v4, both have negative answers. For every 1 < α < 2, the
+      proposed Mittag–Leﬄer modulus lower bound fails at β = α − 1, and at one ﬁxed nonreal
+      point it continues to fail on a closed interval [α−1, α−1+ε] with ε > 0. A Hankel-contour
+      expansion gives this family, while an exact rational certiﬁcate supplies the explicit instance
+      (α, β, z) = (3/2, 1/2, −115 + 10i). The Kummer question has the elementary witness
+      M (1/2, −3/2, z) = ez (1 − 4z/3 + 4z 2 /3).
+
+
+1    The two questions
+Conjecture 25 of [1, p. 18] (journal p. 22) concerns the entire function
+                                                 ∞
+                                                 ∑      zk
+                               Eα,β (z) =                      ,       α > 0,                          (1)
+                                                 k=0
+                                                     Γ(αk + β)
+
+where 1/Γ is zero at the nonpositive integers. Write G(α, β) for the assertion
+
+                             |Eα,β (z)| ≥ Eα,β (Re z)          for every z ∈ C.                        (2)
+
+For 1 < α < 2 and β ≥ 0, the conjecture proposes
+
+    G(α, β)    ⇐⇒      α−1≤β ≤α                 ⇐⇒      1/Eα,β is completely monotone on (0, ∞).       (3)
+
+Completely monotone means positive, smooth, and satisfying (−1)n f (n) (x) ≥ 0 for every n ≥ 0
+and x > 0. Proposition 3 of [1] already establishes the complete monotonicity throughout
+the displayed interval. Our counterexamples disprove the implication from that interval to G,
+and hence also the implication from complete monotonicity to G.
+    Remark 6 of [1, p. 6] (journal p. 8) asked whether, for all a, d > 0,
+
+                          |M (a, a − d, z)| ≥ M (a, a − d, Re z)          (z ∈ C).                     (4)
+                     ∑
+                                               n n!) and b ∈
+                                                           / {0, −1, −2, . . .}; our witness respects this
+Here M (a, b, z) =                   n /((b)
+                        n≥0 (a)n z
+restriction.
+
+
+
+
+                                                         1
+2    A family of Mittag–Leﬄer counterexamples
+Theorem 1. Fix 1 < α < 2 and put
+
+                             π(2 − α)
+                       η=             ,           t = tan η,        w = −1 + it.
+                                 4
+There is R > 0 such that for every r > R,
+
+                                  |Eα,α−1 (rw)| < Eα,α−1 (−r).
+
+Moreover, there are one such point z = rw and 0 < ε < 1 for which
+
+                  |Eα,β (z)| < Eα,β (Re z)        for every β ∈ [α − 1, α − 1 + ε].               (5)
+
+Proof. We ﬁrst establish the needed exterior-sector expansion, including its remainder. Choose
+π/2 < θ < π/α. Let Hθ,δ run from inﬁnity on the ray arg u = −θ to |u| = δ, counterclockwise
+around the arc |u| = δ, −θ ≤ arg u ≤ θ, and back to inﬁnity on arg u = θ. Powers use the
+principal branch. Hankel’s formula [3, Eq. 5.9.2], with its contour deformed within the left
+half-plane at inﬁnity, gives
+                                  ∫
+                             1                              1
+                                         eu u−s du =                 (s ∈ C).
+                            2πi   Hθ,δ                     Γ(s)
+
+Taking initially δ > |z|1/α , geometric expansion of (uα − z)−1 and integration term by term
+yield
+                                               ∫
+                                             1       eu uα−β
+                                 Eα,β (z) =                  du.                          (6)
+                                            2πi Hθ,δ uα − z
+Indeed, the geometric ratio has modulus at most |z|/δ α < 1 everywhere on the contour, and
+the remaining factor is integrable because cos θ < 0. If | arg z| > αθ, then uα = z has no
+solution in | arg u| ≤ θ, since αθ < π. Thus the contour radius in (6) can be decreased to 1
+without crossing a pole.
+    At β = α − 1 the numerator power is u. The identity
+
+                                 1        1 uα          u2α
+                                      = −   −    −
+                               uα − z     z   z2   z 2 (uα − z)
+
+and Hankel’s formula show that
+                          Cα                                      1        α(α2 − 1)
+           Eα,α−1 (z) =      + O(|z|−3 ),            Cα = −              =           > 0.         (7)
+                          z2                                   Γ(−α − 1)   Γ(2 − α)
+
+The z −1 coeﬃcient vanishes because 1/Γ(−1) = 0. For completeness, on either ﬁxed exterior
+ray separated from | arg z| = αθ, angular separation gives |uα − z| ≥ c(|u|α + |z|) for some
+c > 0. The remainder is therefore bounded by
+                                              ∫
+                                      |z|−3
+                                                     |eu | |u|2α+1 |du|,
+                                       2πc    Hθ,1
+
+whose integral is ﬁnite. This proves the stated error estimate.
+   Now arg w = π − η > απ/2, so θ can be chosen with π/2 < θ < (π − η)/α. Both the
+negative real ray and the ray through w satisfy (7). Consequently
+
+                                                                            Cα      Cα
+            r2 Eα,α−1 (−r) −→ Cα ,            r2 |Eα,α−1 (rw)| −→               =        < Cα .
+                                                                           |w|2   1 + t2
+
+                                                       2
+Their strictly diﬀerent limits give the ﬁrst assertion.
+     Fix any suﬃciently large r and put z = rw. For ﬁxed α > 0 and z, the series (1) is
+continuous in β near α − 1. To justify this directly, take a compact interval of positive β
+containing α − 1 in its interior. Real Stirling asymptotics [4, Eq. 5.11.3], applied to αk + β =
+αk + O(1), give a bound 1/Γ(αk + β) ≤ exp(− α2 k log k) for all suﬃciently large k, uniformly
+on that interval. The resulting summable majorant gives locally uniform convergence. Thus
+the strict positive diﬀerence Eα,β (−r) − |Eα,β (z)| remains positive in an open neighborhood
+of α − 1. Choose ε smaller than both half the neighborhood radius and 1/2. This proves
+(5).
+
+Corollary 2. For every 1 < α < 2, there are parameters strictly inside (α − 1, α) for which
+1/Eα,β is completely monotone on (0, ∞) but G(α, β) is false. For the same parameters, the
+normalized logarithm log(Γ(β)Eα,β ) is a Bernstein function on (0, ∞), although G(α, β) is
+false.
+Proof. Use Theorem 1 and Proposition 3 of [1]. The second assertion uses the exponential
+representation in Remark 4(a) of [1].
+
+
+3    An explicit rational certiﬁcate
+Proposition 3. At z∗ = −115 + 10i,
+                                      11     4    3   4
+                 |E3/2,1/2 (z∗ )| <      6
+                                           + 13 < 5 − 13 < E3/2,1/2 (−115).
+                                      10    10   10  10
+                   √
+Proof. Set ρ = 1/ π and let S(z) be the ﬁrst 64 terms of (1) for (α, β) = (3/2, 1/2). The
+half-integer and integer Gamma identities give
+                                                   ∑
+                                                   31
+                                                         23j z 2j               ∑
+                                                                                31
+                                                                                      z 2j+1
+            S(z) = ρA(z) + B(z),        A(z) =                    ,    B(z) =                 ,   (8)
+                                                   j=0
+                                                       (6j − 1)!!               j=0
+                                                                                    (3j + 1)!
+
+with (−1)!! = 1. The rational interval
+                    56418958354775628694     56418958354775628696
+                               20
+                                         <ρ<                                                      (9)
+                            10                       1020
+and direct rational evaluation of (8) give
+                              3                       1                       1
+                S(−115) >       5
+                                  ,    | Re S(z∗ )| < 6 ,      | Im S(z∗ )| < 5 .          (10)
+                             10                      10                      10
+All rational operations for these inequalities are speciﬁed in verify.py; their enclosing in-
+tervals appear in verification.json. To obtain (9) without decimal assumptions, use
+π = 16 arctan(1/5) − 4 arctan(1/239) and bracket each arctangent between its alternating
+partial sums of lengths N and N + 1, with N = 40 and N = 12, respectively. If the resulting
+bounds are p− < π < p+ and the endpoints of (9) are L, U , the exact tests are L2 p+ < 1 <
+U 2 p− . The arctangent identity follows by taking tangents: tan(4 arctan(1/5)) = 120/119 and
+tan(4 arctan(1/5) − arctan(1/239)) = 1; the latter angle is in (0, π/2).
+     It remains to bound the inﬁnite tail. For Tk (z) = z k /Γ(3k/2 + 1/2) and s = 3k/2 + 1/2,
+                                                       z 2 Tk (z)
+                                      Tk+2 (z) =                   .
+                                                   s(s + 1)(s + 2)
+For |z| ≤ 125 and k ≥ 64, s ≥ 193/2, and hence |Tk+2 | ≤ 12 |Tk |. The exact initial estimates,
+using ρ < 1, are
+                              12564 296                             12565  3
+                   |T64 | ≤             < 10−13 ,        |T65 | ≤         < 10−13 .
+                                191!!                                97!   4
+
+                                                     3
+Summing the two parity tails gives |E3/2,1/2 (z) − S(z)| < 4 · 10−13 . Both −115 and z∗ have
+modulus below 125. Finally |S(z∗ )| ≤ | Re S(z∗ )| + | Im S(z∗ )| < 11/106 , so (10) gives the
+asserted strict inequalities.
+
+
+4    The Kummer question in Remark 6
+An earlier negative answer appears in the Pudim AI Project’s 14 June 2026 manuscript [2].
+Its example is a = 1, d = 5/2: for real s → 0, the real-coeﬃcient Kummer series gives
+                          2   4                                                20 2
+      M (1, −3/2, z) = 1 − z + z 2 + O(z 3 ),       |M (1, −3/2, is)|2 = 1 −      s + O(s4 ).
+                          3   3                                                 9
+The second expansion is even because M (1, −3/2, −is) = M (1, −3/2, is). Thus the proposed
+lower bound already fails for suﬃciently small nonzero s. The next identity gives a diﬀerent,
+exact-zero witness.
+                                                                                       √
+Proposition 4. The universal inequality (4) fails for a = 1/2, d = 2, and z0 = 1/2 + i 2/2.
+Proof. Since b = a − d = −3/2 is not a nonpositive integer, all coeﬃcients are deﬁned.
+Cancellation of rising factorials gives, for every n ≥ 0,
+                    (1/2)n   (n − 3/2)(n − 1/2)      4   4
+                           =                    = 1 − n + n(n − 1).
+                   (−3/2)n     (−3/2)(−1/2)          3   3
+The cancellation can also be read from (−3/2)n+2 = (−3/2)2 (1/2)n = (−3/2)n (n − 3/2)(n −
+1/2), which covers n = 0, 1 as well. Absolute convergence and the exponential series therefore
+yield                                             (             )
+                                                       4    4 2
+                            M (1/2, −3/2, z) = e 1 − z + z .
+                                                z
+                                                       3    3
+The quadratic vanishes at z0 , whereas its value at Re z0 = 1/2 is 2/3. Thus
+                                              2
+                    |M (1/2, −3/2, z0 )| = 0 < e1/2 = M (1/2, −3/2, 1/2).
+                                              3
+
+
+
+5    Coverage and exact formal statements
+The locators in Table 1 refer to arXiv:2410.11852v4. The questions and the complete mono-
+tonicity theorem are due to Garrappa, Gerhold, Popolizio and Simon [1].
+   The formal statements are in two commit-pinned Lean ﬁles:
+    • MittagLefflerModulusRefutation.lean.
+      The declaration source_closed_beta_family states (5) for every 1 < α < 2, condi-
+      tional on IsSourceSeries E; result proves ¬claim, including the source-series deﬁni-
+      tions and the equivalences in (3).
+
+    • KummerModulusLowerBound/Result.lean.
+      Its declaration result disproves the universal Kummer inequality for a, d > 0 with a−d
+      outside the nonpositive integers.
+The contour expansion, continuity argument and all-index Kummer calculation above are
+written proofs. The 64-term inequalities and tail premises in Proposition 3 are exact rational
+checks. The supplementary 101 Kummer coeﬃcient checks illustrate the identity; its proof
+for every index is the algebraic argument in Proposition 4.
+
+                                                4
+ Source item               Coverage
+ Conjecture 25, p. 18      Refuted by Theorem 1; an explicit instance is Proposition 3. The
+                           complete-monotonicity suﬃciency implication fails by Corollary 2.
+ Remark 6, p. 6, (2.4)     The earlier local refutation is in [2]; Proposition 4 gives an exact zero
+                           with admissible denominator parameter −3/2.
+ Corollary 7, pp. 6–7      Its stated range is β ∈ (α − 1, α], excluding the endpoint. Our interior
+                           failures do not contradict its compact-exception conclusion.
+ Discussion, p. 18         The sentence extending that compact-exception conclusion to [α−1, α]
+                           fails at β = α − 1: Theorem 1 gives an unbounded ray of failures.
+ Proposition 3; Remark     Complete monotonicity, and the Bernstein property of the normalized
+ 4(a); discussion, p. 19   logarithm, do not imply the global modulus bound; see Corollary 2.
+ Proposition 9             Its right-half-plane lower bounds are compatible with our left-half-
+                           plane examples.
+ Remark 2(b); Remark 8;    The zero classiﬁcations, the real-zero-count question, global convexity
+ Remark 16(a); Remark      of h, the generalized-cosine constant, and the α ≥ 2 classiﬁcation are
+ 20(a); Conjecture 26      not settled by these arguments.
+
+           Table 1: Statements answered and neighboring questions distinguished.
+
+
+References
+[1] R. Garrappa, S. Gerhold, M. Popolizio and T. Simon, On some inequalities for the two-
+    parameter Mittag–Leﬄer function in the complex plane, J. Math. Anal. Appl. 551(1)
+    (2025), 129588. doi:10.1016/j.jmaa.2025.129588. arXiv:2410.11852v4, especially Remark
+    6 and Conjectures 25–26.
+
+[2] Pudim AI Project, Zeta-Law Entropy, Gamma Curvature, and Laplace-Measure Applica-
+    tions, version v016, 14 June 2026, counterexample headed “Kummer M global modulus
+    inequality fails at (α, β) = (1, 5/2)”. Commit-pinned manuscript.
+
+[3] NIST Digital Library of Mathematical Functions, Gamma function: integral representa-
+    tions, Eq. 5.9.2 (Hankel’s loop integral).
+
+[4] NIST Digital Library of Mathematical Functions, Gamma function: asymptotic expan-
+    sions, Eq. 5.11.3 (Stirling’s formula).
+
+© 2026 Haobo Ma and Wenlin Zhang. Licensed under CC BY 4.0.
+
+
+
+
+                                                5
+
